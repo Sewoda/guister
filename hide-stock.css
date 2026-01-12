@@ -1,0 +1,41 @@
+/* Cacher les badges de stock - Classe exacte trouvée */
+
+/* Cibler la classe exacte des badges de stock */
+.absolute.top-4.right-4.z-10 {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* Variantes possibles */
+.absolute.top-2.right-2.z-10,
+.absolute.top-4.right-4,
+div[class*="absolute top-4 right-4"] {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* Protection - Garder les logos visibles */
+nav .absolute,
+header .absolute,
+.navbar .absolute {
+    display: revert !important;
+    visibility: visible !important;
+}
+
+/* === NOUVEAU: Cacher la ligne TVA dans le panier === */
+
+/* Cacher tout élément contenant "TVA" dans le panier/sidebar */
+*:has-text("TVA"),
+*:has-text("tva"),
+div:has-text("TVA"),
+span:has-text("TVA") {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* Cibler les lignes de calcul dans le panier */
+[class*="cart"] *:has-text("TVA"),
+[class*="sidebar"] *:has-text("TVA"),
+[class*="panier"] *:has-text("TVA") {
+    display: none !important;
+}
